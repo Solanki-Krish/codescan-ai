@@ -1,0 +1,335 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Inter', sans-serif;
+}
+
+body {
+    background: #ece9e0;
+    min-height: 100vh;
+    padding: 60px 20px;
+    color: #1a1a10;
+}
+
+.container {
+    max-width: 860px;
+    margin: 0 auto;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 14px;
+}
+
+.logo-icon {
+    font-size: 28px;
+    font-weight: 800;
+    color: #b8860b;
+    font-family: 'Fira Code', monospace;
+}
+
+.logo-text {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #1a1a10;
+}
+
+.subtitle {
+    color: #999980;
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 540px;
+    margin: 0 auto;
+}
+
+.card {
+    background: #ece9e0;
+    border-radius: 20px;
+    padding: 28px;
+    box-shadow: 8px 8px 16px #ccc9c0, -8px -8px 16px #ffffff;
+    margin-bottom: 16px;
+}
+
+.input-section {
+    margin-bottom: 16px;
+}
+
+.input-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: #b8860b;
+    display: block;
+    margin-bottom: 14px;
+}
+
+.input-header .label {
+    margin-bottom: 0;
+}
+
+.red-label { color: #cc4444; }
+.orange-label { color: #cc7700; }
+.green-label { color: #2d8a4e; }
+.gold-label { color: #b8860b; }
+
+select {
+    background: #ece9e0;
+    border: none;
+    outline: none;
+    color: #2a2a18;
+    font-size: 12px;
+    font-weight: 600;
+    padding: 8px 14px;
+    border-radius: 10px;
+    box-shadow: 4px 4px 8px #ccc9c0, -4px -4px 8px #ffffff;
+    cursor: pointer;
+}
+
+textarea {
+    width: 100%;
+    height: 280px;
+    background: #ece9e0;
+    border: none;
+    outline: none;
+    color: #2a2a18;
+    font-size: 13px;
+    line-height: 1.7;
+    resize: none;
+    font-family: 'Fira Code', monospace;
+    box-shadow: inset 4px 4px 8px #ccc9c0, inset -4px -4px 8px #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+}
+
+textarea::placeholder {
+    color: #bbbb99;
+    font-family: 'Inter', sans-serif;
+}
+
+#scan-btn {
+    width: 100%;
+    background: linear-gradient(135deg, #d4a017, #f0c040);
+    color: #1a1200;
+    border: none;
+    padding: 18px;
+    border-radius: 16px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: 800;
+    letter-spacing: -0.3px;
+    transition: all 0.2s ease;
+    margin-bottom: 32px;
+    box-shadow: 6px 6px 14px #ccc9c0, -6px -6px 14px #ffffff, 0 4px 20px rgba(212,160,23,0.3);
+}
+
+#scan-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 8px 8px 18px #ccc9c0, -8px -8px 18px #ffffff, 0 8px 28px rgba(212,160,23,0.4);
+}
+
+#scan-btn:active {
+    transform: translateY(0);
+    box-shadow: inset 4px 4px 8px rgba(0,0,0,0.1);
+}
+
+#scan-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.hidden { display: none; }
+
+.results-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin-bottom: 16px;
+}
+
+.score-card {
+    text-align: center;
+    padding: 24px 16px;
+}
+
+.score-ring {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    background: #ece9e0;
+    box-shadow: 5px 5px 10px #ccc9c0, -5px -5px 10px #ffffff;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 12px;
+    border: 2px solid rgba(184,134,11,0.3);
+}
+
+.score-ring.red { border-color: rgba(204,68,68,0.3); }
+.score-ring.orange { border-color: rgba(204,119,0,0.3); }
+.score-ring.green { border-color: rgba(45,138,78,0.3); }
+
+.score-ring span:first-child {
+    font-size: 22px;
+    font-weight: 800;
+    color: #b8860b;
+    line-height: 1;
+}
+
+.score-ring.red span:first-child { color: #cc4444; }
+.score-ring.orange span:first-child { color: #cc7700; }
+.score-ring.green span:first-child { color: #2d8a4e; }
+
+.score-max {
+    font-size: 10px;
+    color: #999980;
+    font-weight: 500;
+}
+
+.score-label {
+    font-size: 11px;
+    color: #888870;
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+.result-card {
+    margin-bottom: 0;
+}
+
+.summary-text {
+    font-size: 14px;
+    color: #333322;
+    line-height: 1.9;
+    margin-top: 4px;
+    font-weight: 400;
+}
+
+.issue-item {
+    padding: 16px 20px;
+    background: #f5f2ea;
+    border-radius: 12px;
+    box-shadow: 4px 4px 8px #ccc9c0, -4px -4px 8px #ffffff;
+    margin-top: 12px;
+    border-left: 3px solid #d4a017;
+}
+
+.issue-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.issue-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #1a1a10;
+    letter-spacing: -0.2px;
+}
+
+.severity-badge {
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 999px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    flex-shrink: 0;
+}
+
+.severity-badge.high {
+    background: rgba(204,68,68,0.12);
+    color: #cc4444;
+}
+
+.severity-badge.medium {
+    background: rgba(204,119,0,0.12);
+    color: #cc7700;
+}
+
+.severity-badge.low {
+    background: rgba(45,138,78,0.12);
+    color: #2d8a4e;
+}
+
+.issue-desc {
+    font-size: 13px;
+    color: #444433;
+    line-height: 1.8;
+    margin-top: 6px;
+}
+
+.empty {
+    font-size: 13px;
+    color: #2d8a4e;
+    margin-top: 12px;
+    font-weight: 600;
+}
+
+.refactor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+}
+
+.copy-btn {
+    background: #ece9e0;
+    color: #b8860b;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 600;
+    box-shadow: 4px 4px 8px #ccc9c0, -4px -4px 8px #ffffff;
+    transition: all 0.2s ease;
+}
+
+.copy-btn:hover {
+    box-shadow: 2px 2px 4px #ccc9c0, -2px -2px 4px #ffffff;
+    color: #d4a017;
+}
+
+.code-block {
+    background: #1a1a10;
+    border-radius: 12px;
+    padding: 24px;
+    overflow-x: auto;
+}
+
+pre {
+    font-family: 'Fira Code', monospace;
+    font-size: 12px;
+    line-height: 1.8;
+    color: #f0e68c;
+    white-space: pre-wrap;
+    word-break: break-word;
+}
+
+@media (max-width: 640px) {
+    .results-grid { grid-template-columns: repeat(2, 1fr); }
+    .logo-text { font-size: 24px; }
+}
